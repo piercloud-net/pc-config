@@ -30,7 +30,7 @@ A piercloud is the person's own machine, hosted for them. Everything below is th
 
 ## Model traffic
 
-- Model calls go through the slice's own relay (`pc-model-relay`), which holds the person's key in the slice's OpenBao and writes it onto the request for the provider row the request names.
+- Model calls use the sign-ins stored on this piercloud: the person's key is held in the slice's OpenBao and written onto the request for the provider row the request names.
 - There is no `auth.json` on a slice, ever: never search for one, never ask for a key in a command, and never write a key into a file.
 - A provider row, its key and the default model are the person's own choice in their settings screen; adding a key is their action, not the agent's.
 

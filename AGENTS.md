@@ -8,6 +8,6 @@ What the platform owns: `~/.pc-platform` is the platform's tree, refreshed on ev
 
 Where a command runs: bash runs in the slice's dev zone, not on the slice's root — a container entered as uid 2000 (`pc-agent-tools`) with the person's shared trees mounted, so a write you make there is a write in their own files with their own permissions, and a path that is missing in the zone is a path the zone was not given rather than a bug to route around.
 
-Model traffic goes through the slice's own relay (`pc-model-relay`), which holds the key and the provider rows: never look for an `auth.json`, never hunt for a provider key, and never paste a key into a command — adding a key is the person's action in their own settings, and the relay serves it from there.
+Model traffic uses the sign-ins stored on this piercloud, which hold the key and the provider rows: never look for an `auth.json`, never hunt for a provider key, and never paste a key into a command — adding a key is the person's action in their own settings, and their piercloud serves it from there.
 
 This file and the tree under `.pi/skills/` are the slice's configuration, delivered by the platform from the main branch of this repository: an edit you make here is replaced by the next check, so a change belongs in the repository, where the person merges it.
