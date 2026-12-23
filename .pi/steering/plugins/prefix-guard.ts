@@ -17,14 +17,16 @@
  * piercloud? if yes it belongs in the other repository") this is piercloud
  * configuration, and it ships from here.
  *
- * WHY THE FOLDER IS `.pi/pc-steering/` AND NOT `.pi/steering/`. pi loads
+ * WHY THIS FILE IS NOT INSTALLED INTO THE PERSON'S `~/.pc`. pi loads
  * `<cwd>/.pi/steering/` as a PROJECT layer, and it gives the project layer precedence
  * over the root layer on a name collision: a checkout at `~/.pc` would therefore load
  * this file from a folder the person's own agent can EDIT, and an edited copy could
- * shadow the release's rule. This directory is a SOURCE the platform cuts into the
- * slice's own root-owned rule tree (`/opt/pc-pi/steering/rules`); pi never reads it
- * from here, and `where: "slice"` says the same thing to the loader in a checkout on
- * someone's laptop.
+ * shadow the rule the release lays. So the platform's sync leaves `.pi/steering` out of
+ * the person's `~/.pc` and hands it to the slice's own root-owned rule tree instead
+ * (`/opt/pc-pi/steering`, the tree the pi CLI, bb and Pi Roam all read): this directory
+ * is a SOURCE there, not a layer a session in `~/.pc` reads. `where: "slice"` says the
+ * same thing to any loader that does meet it: it belongs on the piercloud, and a laptop
+ * target drops it before the merge.
  *
  * THE SHAPES this guard will not see INTRODUCED:
  *

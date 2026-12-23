@@ -8,6 +8,8 @@ One line per paragraph, because a person reads this file first:
 
 `.pi/skills/` is the same facts as skills, loaded by their description rather than on every request.
 
+`.pi/steering/plugins/` holds the rules that are about the piercloud itself and make no sense on a laptop with no piercloud — today one: identifiers and paths say `pc`, never the product's own long name. It is a SOURCE, not a layer: the platform copies it into the slice's root-owned rule tree (`/opt/pc-pi/steering`, which the pi CLI, bb and Pi Roam all read), and the sync leaves `.pi/steering` OUT of the person's `~/.pc` on purpose — pi would load that as a project layer from a folder their agent can edit, and the project layer wins a name collision, so an edited copy could shadow the rule the release lays. A rule that would still make sense on a laptop belongs in [cad0p/pi-config](https://github.com/cad0p/pi-config) instead.
+
 The platform follows this repository's main branch on a five-minute timer and keeps the person's `~/.pc` checked out at it; a checkout that leaves pi unable to start is rolled back to the last good commit.
 
 Nothing here is a secret: this repository is public, and the slice's keys, tokens and passwords live in the slice's own OpenBao, never here.
