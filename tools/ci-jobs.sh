@@ -28,12 +28,13 @@
 # SKIP_RC and the runner's readonly helpers. Every body runs in its own set -e subshell.
 #
 # WHAT THIS FILE MEASURES, honestly: what this repository is: every tracked .json file parses (renovate.json is
-# the preset the fleet reads) and every tracked .md file is non-empty. It does NOT measure the slice's
-# skill or a preset's effect on a consuming repository -- nothing here runs, so nothing here can be
-# proven by running.
+# this repository's update policy), every tracked .md file is non-empty, and every tracked SKILL.md is named
+# in docs/verification.md's live surface. It does NOT measure what a slice's agent does with the skill:
+# nothing here runs, so nothing here can be proven by running.
 
-# One job, and its name says what it is: this repository carries no test suite.
-SKIPPABLE_JOBS=(json)
+# One job, and its name says what it is: this repository carries no test suite. It has no reason to be
+# skipped: the gate's image carries jq and git.
+SKIPPABLE_JOBS=()
 
 # shellcheck shell=bash
 # shellcheck disable=SC2034 # PC_CI_JOBS_FORMAT and the lists are read by tools/ci-run.sh.
@@ -53,14 +54,23 @@ CONTAINER_NETNS_JOBS=()
 CONTAINER_UNPRIV_JOBS=()
 
 job_json() {
-  local rc=0 f
-  need_cmd jq || { echo "jq is not on this host (SKIP)"; return "$SKIP_RC"; }
+  local rc=0 f jsons mds skills live
+  need_cmd jq || { echo "FAIL: jq is not on this host"; return 1; }
+  # Read into variables first: a git that fails inside <( ) would leave the loops empty and the job green.
+  jsons="$(git ls-files '*.json')" && mds="$(git ls-files '*.md')" && skills="$(git ls-files '*SKILL.md')" ||
+    { echo "FAIL: git could not list the tracked files"; return 1; }
+  [[ -n "$jsons" && -n "$mds" ]] || { echo "FAIL: no tracked .json or .md file found"; return 1; }
   while IFS= read -r f; do
     jq -e . "$f" >/dev/null || { echo "FAIL: $f is not valid JSON"; rc=1; }
-  done < <(git ls-files '*.json')
+  done <<<"$jsons"
   while IFS= read -r f; do
     [[ -s "$f" ]] || { echo "FAIL: $f is empty"; rc=1; }
-  done < <(git ls-files '*.md')
+  done <<<"$mds"
+  live="$(sed -n '/^live-surface-paths:$/,/^end-live-surface-paths$/p' docs/verification.md)"
+  while IFS= read -r f; do
+    [[ -z "$f" || $'\n'"$live"$'\n' == *$'\n'"  - $f"$'\n'* ]] ||
+      { echo "FAIL: $f is read by every slice's agent and docs/verification.md's live-surface-paths: does not name it"; rc=1; }
+  done <<<"$skills"
   echo "no test suite in this repository: it is configuration (docs/verification.md section 2)."
   return "$rc"
 }
