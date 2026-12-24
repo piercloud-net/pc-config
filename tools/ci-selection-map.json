@@ -19,13 +19,23 @@
     },
     {
       "kind": "file",
+      "path": "tools/ci-image-inputs",
+      "why": "the list the gate image's tag is computed from"
+    },
+    {
+      "kind": "file",
+      "path": "tools/ci.Dockerfile",
+      "why": "the gate image"
+    },
+    {
+      "kind": "file",
       "path": "docs/verification.md",
       "why": "the repo file the helper reads (its blocks are the gate's input)"
     },
     {
       "kind": "file",
       "path": "renovate.json",
-      "why": "the preset the fleet reads"
+      "why": "this repository's update policy"
     }
   ],
   "jobs": [

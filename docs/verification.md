@@ -18,8 +18,17 @@ Nothing on GitHub does. Measured 2026-12-23 at `main` `964b52b`:
 ## 2. What this repository is
 
 Configuration, not a service: the slice's own skill under `.pi/`, the repository's `AGENTS.md`, the
-`renovate.json` preset, and the prose in `README.md`. Nothing here runs, listens or deploys, so the live
-surface is declared empty — the one form that states exactly that.
+`renovate.json` policy, and the prose in `README.md`. Nothing here listens, and nothing here is built.
+
+**A merge to `main` is a live release all the same.** The platform follows `main` and checks it out into
+the person's `~/.pc` on a five-minute timer, customers included, and the agent there reads `AGENTS.md` and
+the skills from it. So the live surface is what that agent reads or could load: `.pi` (every file under it
+except documents), and by name each document it reads, because a `.md` file under a listed directory counts
+as documentation: `AGENTS.md` and every tracked `SKILL.md`. The `json` job refuses a `SKILL.md` the block
+doesn't name. `README.md` and `renovate.json` are checked out too, but no agent acts on them.
+
+The gate runs in `tools/ci.Dockerfile`: Debian by digest with git, jq and python3, and nothing of this
+repository inside. `tools/ci-image-inputs` lists the files its tag is computed from.
 
 ## 3. Review
 
@@ -32,8 +41,9 @@ was checked.
 `ci-workflow` (the one hosted workflow the helper would dispatch — none here), `gate-explicit-jobs` (jobs
 added to the script's default set — there is no set), `dispatch-required-paths` (paths whose change owes a
 hosted dispatch — none), `generated-pins` (generated files an absorb may regenerate on its own — none),
-`live-surface-paths` (grammar G, sentinel-terminated; declared empty because nothing here runs),
-`absorb-sensitive-paths` (the absorb round's condition 3), `ci-implementation-paths` (this file included,
+`live-surface-paths` (grammar G, sentinel-terminated; what a slice's agent reads, section 2),
+`absorb-sensitive-paths` (the absorb round's condition 3), `ci-image-inputs` (exactly the entries of
+`tools/ci-image-inputs`), `ci-implementation-paths` (this file included,
 so a head cannot rewrite the blocks its own gate reads), `required-contexts`, `main-ruleset` and
 `setup-extras` (read by `tools/setup-repo.sh` when the repo is cut over; `create` records that this repo
 has no ruleset yet).
@@ -42,7 +52,10 @@ ci-workflow: none
 gate-explicit-jobs: none
 dispatch-required-paths: none
 generated-pins: none
-live-surface-paths: none
+live-surface-paths:
+  - .pi
+  - .pi/skills/pc-slice/SKILL.md
+  - AGENTS.md
 end-live-surface-paths
 absorb-sensitive-paths:
   - .pi/**
@@ -50,6 +63,9 @@ absorb-sensitive-paths:
   - README.md
   - renovate.json
   - docs/**
+ci-image-inputs:
+  - tools/ci-image-inputs
+  - tools/ci.Dockerfile
 ci-implementation-paths:
   - docs/verification.md
 required-contexts: none
