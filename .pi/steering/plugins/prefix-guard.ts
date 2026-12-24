@@ -17,14 +17,15 @@
  * piercloud? if yes it belongs in the other repository") this is piercloud
  * configuration, and it ships from here.
  *
- * WHY THIS FILE IS NOT INSTALLED INTO THE PERSON'S `~/.pc`. pi loads
+ * WHY `.pi/steering` MUST NOT GET AN `index.ts`. The sync copies this file into the person's
+ * `~/.pc` with the rest of the repository, where pi loads nothing without an `index.ts`. pi loads
  * `<cwd>/.pi/steering/` as a PROJECT layer, and it gives the project layer precedence
  * over the root layer on a name collision: a checkout at `~/.pc` would therefore load
  * this file from a folder the person's own agent can EDIT, and an edited copy could
- * shadow the rule the release lays. So the platform's sync leaves `.pi/steering` out of
- * the person's `~/.pc` and hands it to the slice's own root-owned rule tree instead
- * (`/opt/pc-pi/steering`, the tree the pi CLI, bb and Pi Roam all read): this directory
- * is a SOURCE there, not a layer a session in `~/.pc` reads. `where: "slice"` says the
+ * shadow the rule the release lays. The rules a slice runs are in its own root-owned
+ * tree (`/opt/pc-pi/steering`, the tree the pi CLI, bb and Pi Roam all read), which has its
+ * own copy of this rule today: this directory is a source, not a layer a session in
+ * `~/.pc` reads. `where: "slice"` says the
  * same thing to any loader that does meet it: it belongs on the piercloud, and a laptop
  * target drops it before the merge.
  *
