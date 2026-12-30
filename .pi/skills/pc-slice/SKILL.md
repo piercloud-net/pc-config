@@ -1,40 +1,44 @@
 ---
 name: pc-slice
-description: The facts of the piercloud slice the agent is running in — where the person's files are, what the platform owns, how model traffic is served, and which paths a command in the dev zone can and cannot write. Use when the user asks where files or settings live on their machine, why a path is read-only or missing, what the dev zone is, how their model key is handled, or what "the platform" means for a file they want to edit.
+description: The facts of the piercloud the agent is running in, covering its addresses, where the person's files are, what the platform owns, how the model provider is chosen, and which paths a command can and cannot write. Use when the user asks what this piercloud is or offers, where files or settings live, why a path is read-only or missing, what the dev zone is, or how their model key is handled.
 ---
 
-# piercloud slice
+# This piercloud
 
-A piercloud is the person's own machine, hosted for them. Everything below is the shape this slice has, and each line is a fact you can check rather than a convention you have to assume.
+A piercloud is the person's own machine, hosted for them. Each line below is a fact you can check.
+
+## Its addresses
+
+- The person's home page is `home.<alias>.piercloud.net`, and they sign in through `id.<alias>.piercloud.net`. The exact addresses are in `~/pc-project/settings.json`, with no secrets in it.
 
 ## Where the person's files are
 
-- `~` is the tenant's home and the account is named after their enrolled alias (`/home/<alias>`); older slices keep `/home/pc`. Read it from `$HOME` and never from a literal.
-- `~/projects` is their code (writable), and it is the same tree that `/srv/pc-tenant/projects` is on the slice's root.
-- `~/docs` is their knowledge-base vault (writable), mounted from `/srv/pc-tenant/space`.
-- `~/piercloud` is a read-only view of the piercloud source; a write there fails by design and is not something to work around.
-- `~/bin` and `~/personal` are theirs too: if it is under their home and it is not named below, it is theirs.
+- Their home is `/home/<alias>`, or `/home/pc` on an older piercloud. The shell of a command has a home of its own, `/home/agent`, so `$HOME` and `~` in a command are not the person's: use the full path. Below, `~` is the person's home.
+- `~/personal/pc` is where new work goes. A repository they have at a forge is in `~/personal/<host>/<repo>`, somebody else's in `~/open-source/<host>/<repo>`.
+- `~/docs` is their piercloud docs, their notes (the pc-docs skill has the rules).
+- `~/drive`, when it's there, is for big files; `/srv/pc-tenant/drive/STATUS.txt` says how much fits.
+- Anything else in their home that isn't named below is theirs too.
 
 ## What the platform owns
 
-- `~/.pc-platform` is the platform's tree, refreshed on every release: read it, never edit it. Its `pi/` half is the pre-shipped pi configuration.
-- `~/.pc` is this folder, the slice's own configuration, checked out from its repository; the person may edit it in the repository, and the platform keeps the checkout current.
-- `~/.pi/agent` is the one agent directory both front doors read (the pi CLI on the slice, and the agent daemon): `settings.json` there is merged key by key from the platform's document, and exactly one context file plus the tree under `skills/` is installed from the person's own configuration repository.
-- `/etc/pc`, `/etc/pc-agent`, `/var/lib/pc-*` and the systemd units are root's. They are readable where they are world-readable, and nothing an agent does needs to write them.
+- `~/pc-project` holds this piercloud's settings. A command can read it and can't write it.
+- `~/.pc-platform` is the platform's copy of the configuration. A command can't open it.
+- `~/.pc` is this piercloud's configuration, mostly links into `~/.pc-platform`.
+- `~/.pi/agent` holds the person's instructions, skills, prompts and agents, which every chat and the pi command line read. A command can read those; the rest of the folder is closed to it.
+- `/etc/pc`, `/var/lib/pc-*` and the system's services are the platform's, outside the dev zone.
 
 ## What a command can write
 
-- Bash runs in the slice's dev zone, not on the slice's root: containers under incus, entered as uid 2000 (`pc-agent-tools`), the same uid the shared trees are mounted for.
-- A file you create in `~/projects` or `~/docs` carries mode `0660` and group `pc`, so the person, their editor in the browser and their own shell can all edit it.
-- The zone has no account of the person's own and no password; it has no reach into `/etc` or the root's own units.
+- Commands run in the dev zone, a container that sees the person's home, as the user `agent` (uid 2000), not on the machine itself. There is no root there.
+- What you make in the person's work folders and in `~/docs` is theirs as well: they can edit it from the browser and from their own shell.
+- A path that is missing or closed in the zone is one the zone was not given. Say so and don't work around it.
 
-## Model traffic
+## The model
 
-- Model calls use the sign-ins stored on this piercloud: the person's key is held in the slice's OpenBao and written onto the request for the provider row the request names.
-- There is no `auth.json` on a slice, ever: never search for one, never ask for a key in a command, and never write a key into a file.
-- A provider row, its key and the default model are the person's own choice in their settings screen; adding a key is their action, not the agent's.
+- The person chooses the provider and gives its key or signs in, in their settings. The sign-ins stay on this piercloud and are used for them.
+- If they ask which provider is active, point them to their settings. Never look for a key or an `auth.json`, never ask for a key in a chat, and never write one into a file or a command.
 
-## When the configuration changed
+## When the configuration changes
 
-- This folder is a checkout of the slice's configuration repository at its main branch, which the platform follows on a five-minute timer; a checkout that does not start pi is rolled back to the last good commit and said so.
-- A change to this file, to a skill, or to the settings belongs in the repository, where it survives the next checkout; an edit made only here is replaced.
+- It comes from its repository, signed. This piercloud hears of a new release and takes it by itself; one that leaves pi unable to start is put back.
+- A file here that the person changed stays theirs: a new release is merged into it, never written over it.

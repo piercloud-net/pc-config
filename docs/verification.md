@@ -21,7 +21,7 @@ Configuration, not a service: the slice's own skill under `.pi/`, the repository
 `renovate.json` policy, and the prose in `README.md`. Nothing here listens, and nothing here is built.
 
 **A merge to `main` is a live release all the same.** The platform follows `main` and checks it out into
-the person's `~/.pc` on a five-minute timer, customers included, and the agent there reads `AGENTS.md` and
+the person's `~/.pc` with each signed release, customers included, and the agent there reads `AGENTS.md` and
 the skills from it. So the live surface is what that agent reads or could load: `.pi` (every file under it
 except documents), and by name each document it reads, because a `.md` file under a listed directory counts
 as documentation: `AGENTS.md` and every tracked `SKILL.md`. The `json` job refuses a `SKILL.md` the block
