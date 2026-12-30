@@ -44,5 +44,5 @@ A piercloud is the person's own server, hosted for them by piercloud. Each line 
 
 ## When the configuration changes
 
-- It comes from its repository as a signed release. This piercloud hears of a new release and takes it by itself; one that leaves pi unable to start is put back.
+- It comes from its repository as a signed release. A new one waits for the owner's yes on the update page, where they can also say yes ahead to every change. One that leaves pi unable to start is put back.
 - A file the person changed is patched automatically: the new release's changes go into their copy, and theirs stay.
