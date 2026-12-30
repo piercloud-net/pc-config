@@ -21,6 +21,7 @@ A piercloud is the person's own server, hosted for them by piercloud. Each line 
 - `~/personal/pc` is where new work goes, a folder for each project.
 - `~/personal/<host>/<repo>` is for their repositories, like `~/personal/github/shop`. `~/open-source/<host>/<repo>` is for the ones shared publicly, theirs or somebody else's.
 - `~/docs` is their piercloud docs, their notes. A notes vault that is a repository shows there as a link: `~/docs/<vault>` leads to `~/personal/<host>/<vault>`. A new piercloud has none yet, so look before you name one. The pc-docs skill has the rules for notes.
+- `~/drive` is their Drive, for big files like videos, archives and datasets, not for notes or code. piercloud keeps the ones used lately on this machine and the rest on the bigger drive, by itself.
 - Anything else in their home that isn't named below is theirs too. Look before you name it: there is no `Downloads` or `Pictures` unless they made one.
 
 ## What the platform owns
