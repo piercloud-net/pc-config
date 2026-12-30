@@ -17,12 +17,12 @@ Nothing on GitHub does. Measured 2026-12-23 at `main` `964b52b`:
 
 ## 2. What this repository is
 
-Configuration, not a service: the slice's own skill under `.pi/`, the repository's `AGENTS.md`, the
+Configuration, not a service: this piercloud's own skill under `.pi/`, the repository's `AGENTS.md`, the
 `renovate.json` policy, and the prose in `README.md`. Nothing here listens, and nothing here is built.
 
 **A merge to `main` is a live release all the same.** The platform follows `main` and checks it out into
-the person's `~/.pc` on a five-minute timer, customers included, and the agent there reads `AGENTS.md` and
-the skills from it. So the live surface is what that agent reads or could load: `.pi` (every file under it
+the person's `~/.pc` with each signed release, customers included, and the agent there reads the skills and
+`AGENTS.md` from it (empty here: that file is for the person's own instructions). So the live surface is what that agent reads or could load: `.pi` (every file under it
 except documents), and by name each document it reads, because a `.md` file under a listed directory counts
 as documentation: `AGENTS.md` and every tracked `SKILL.md`. The `json` job refuses a `SKILL.md` the block
 doesn't name. `README.md` and `renovate.json` are checked out too, but no agent acts on them.
@@ -33,7 +33,7 @@ repository inside. `tools/ci-image-inputs` lists the files its tag is computed f
 ## 3. Review
 
 A change is reviewed by its own PR note. For a wording change the note quotes the before and the after; for
-the skill and for `renovate.json` it names the slice or the preset that reads the file, and how the reader
+the skill and for `renovate.json` it names the piercloud or the preset that reads the file, and how the reader
 was checked.
 
 ## 4. The blocks the pc-host tooling reads
@@ -41,7 +41,7 @@ was checked.
 `ci-workflow` (the one hosted workflow the helper would dispatch — none here), `gate-explicit-jobs` (jobs
 added to the script's default set — there is no set), `dispatch-required-paths` (paths whose change owes a
 hosted dispatch — none), `generated-pins` (generated files an absorb may regenerate on its own — none),
-`live-surface-paths` (grammar G, sentinel-terminated; what a slice's agent reads, section 2),
+`live-surface-paths` (grammar G, sentinel-terminated; what the piercloud's agent reads, section 2),
 `absorb-sensitive-paths` (the absorb round's condition 3), `ci-image-inputs` (exactly the entries of
 `tools/ci-image-inputs`), `ci-implementation-paths` (this file included,
 so a head cannot rewrite the blocks its own gate reads), `required-contexts`, `main-ruleset` and
@@ -54,7 +54,7 @@ dispatch-required-paths: none
 generated-pins: none
 live-surface-paths:
   - .pi
-  - .pi/skills/pc-slice/SKILL.md
+  - .pi/skills/pc-overview/SKILL.md
   - AGENTS.md
 end-live-surface-paths
 absorb-sensitive-paths:
