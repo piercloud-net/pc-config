@@ -5,7 +5,7 @@ description: Facts about your piercloud, where your files live, what the platfor
 
 # Your piercloud
 
-A piercloud is the person's own server, hosted for them. Each line below is a fact you can check.
+A piercloud is the person's own server, hosted for them by piercloud. Each line below is a fact you can check.
 
 - To the person this is "your piercloud". "Slice", in a file name or a command, is a technical word: don't use it with them.
 - Never look for a key or an `auth.json`, never ask the person to paste a key in a chat, and never write one into a file or a command.
@@ -20,7 +20,7 @@ A piercloud is the person's own server, hosted for them. Each line below is a fa
 - `~/personal/pc` is where new work goes, a folder for each project.
 - `~/personal/<host>/<repo>` is for their repositories, like `~/personal/github/shop`. `~/open-source/<host>/<repo>` is for the ones shared publicly, theirs or somebody else's.
 - `~/docs` is their piercloud docs, their notes. A notes vault that is a repository shows there as a link: `~/docs/<vault>` leads to `~/personal/<host>/<vault>`. A new piercloud has none yet, so look before you name one. The pc-docs skill has the rules for notes.
-- Anything else in their home that isn't named below is theirs too.
+- Anything else in their home that isn't named below is theirs too. Look before you name it: there is no `Downloads` or `Pictures` unless they made one.
 
 ## What the platform owns
 
