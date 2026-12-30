@@ -64,7 +64,8 @@ job_json() {
     jq -e . "$f" >/dev/null || { echo "FAIL: $f is not valid JSON"; rc=1; }
   done <<<"$jsons"
   while IFS= read -r f; do
-    [[ -s "$f" ]] || { echo "FAIL: $f is empty"; rc=1; }
+    # AGENTS.md is the person's place for their own instructions: it ships empty.
+    [[ -s "$f" || "$f" == AGENTS.md ]] || { echo "FAIL: $f is empty"; rc=1; }
   done <<<"$mds"
   live="$(sed -n '/^live-surface-paths:$/,/^end-live-surface-paths$/p' docs/verification.md)"
   while IFS= read -r f; do
