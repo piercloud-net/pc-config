@@ -12,7 +12,8 @@ A piercloud is the person's own server, hosted for them by piercloud. Each line 
 
 ## Its addresses
 
-- The person's home page is `home.<alias>.piercloud.net`, and they sign in through `id.<alias>.piercloud.net`.
+- `<alias>` is the name of the person's home folder, not their own name: with `/home/anna` it is `anna`.
+- Their home page is `home.<alias>.piercloud.net`, and they sign in through `id.<alias>.piercloud.net`.
 
 ## Where the person's files are
 
