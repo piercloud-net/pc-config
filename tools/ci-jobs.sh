@@ -28,8 +28,8 @@
 # SKIP_RC and the runner's readonly helpers. Every body runs in its own set -e subshell.
 #
 # WHAT THIS FILE MEASURES, honestly: what this repository is: every tracked .json file parses (renovate.json is
-# this repository's update policy), every tracked .md file is non-empty, and every tracked SKILL.md is named
-# in docs/verification.md's live surface. It does NOT measure what a slice's agent does with the skill:
+# this repository's update policy), every tracked .md file is non-empty, and every tracked SKILL.md, with any
+# other .md under .pi/skills, is named in docs/verification.md's live surface. It does NOT measure what a slice's agent does with the skill:
 # nothing here runs, so nothing here can be proven by running.
 
 # One job, and its name says what it is: this repository carries no test suite. It has no reason to be
@@ -57,11 +57,11 @@ job_json() {
   local rc=0 f jsons mds skills live
   need_cmd jq || { echo "FAIL: jq is not on this host"; return 1; }
   # Read into variables first: a git that fails inside <( ) would leave the loops empty and the job green.
-  jsons="$(git ls-files '*.json')" && mds="$(git ls-files '*.md')" && skills="$(git ls-files '*SKILL.md')" ||
+  jsons="$(git ls-files '*.json')" && mds="$(git ls-files '*.md')" && skills="$(git ls-files '*SKILL.md' '.pi/skills/*.md')" ||
     { echo "FAIL: git could not list the tracked files"; return 1; }
   [[ -n "$jsons" && -n "$mds" ]] || { echo "FAIL: no tracked .json or .md file found"; return 1; }
   while IFS= read -r f; do
-    jq -e . "$f" >/dev/null || { echo "FAIL: $f is not valid JSON"; rc=1; }
+    jq -es 'length == 1' "$f" >/dev/null || { echo "FAIL: $f is not one valid JSON document"; rc=1; }
   done <<<"$jsons"
   while IFS= read -r f; do
     # AGENTS.md is the person's place for their own instructions: it ships empty.
