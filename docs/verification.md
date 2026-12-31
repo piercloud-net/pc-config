@@ -8,12 +8,12 @@ grammar G). Nothing above or below the blocks is read by the tooling.
 
 ## 1. What gates a change here today
 
-Nothing on GitHub does. Measured 2026-12-23 at `main` `964b52b`:
+GitHub checks who, not what (read 2026-12-31):
 
 - no `.github/workflows/` at all in `piercloud-net/pc-config` (the remote this checkout's `origin` names), so
   there is no hosted run and no required context;
-- `gh api repos/piercloud-net/pc-config/rulesets` answers `[]` and `branches/main/protection` answers 404:
-  `main` carries no ruleset and no branch protection.
+- the rulesets `tools/setup-repo.sh` in `cad0p/pc-host` writes: signed commits and no force-push everywhere,
+  `main` only by pull request, `dev` can't be deleted, and only administrators update `main` and `dev`.
 
 ## 2. What this repository is
 
