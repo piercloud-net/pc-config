@@ -1,0 +1,9 @@
+# What a piercloud gets. The platform signs GitHub's archive of a commit, and that archive leaves out every path
+# marked export-ignore. So a new file outside .pi/skills reaches no piercloud until it is named below.
+* export-ignore
+/AGENTS.md -export-ignore
+/LICENSE -export-ignore
+/README.md -export-ignore
+/.pi -export-ignore
+/.pi/skills -export-ignore
+/.pi/skills/** -export-ignore
