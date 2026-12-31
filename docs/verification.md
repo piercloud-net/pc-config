@@ -25,7 +25,9 @@ the person's `~/.pc` with each signed release, customers included, and the agent
 `AGENTS.md` from it (empty here: that file is for the person's own instructions). So the live surface is what that agent reads or could load: `.pi` (every file under it
 except documents), and by name each document it reads, because a `.md` file under a listed directory counts
 as documentation: `AGENTS.md` and every tracked `SKILL.md`. The `json` job refuses a `SKILL.md` the block
-doesn't name. `README.md` and `renovate.json` are checked out too, but no agent acts on them.
+doesn't name. `README.md` and `LICENSE` arrive too, but no agent acts on them. Nothing else does:
+`.gitattributes` names what a piercloud gets, because the platform signs GitHub's archive of the commit and that
+leaves out what is marked `export-ignore`. A new file reaches nobody until it is named there.
 
 The gate runs in `tools/ci.Dockerfile`: Debian by digest with git, jq and python3, and nothing of this
 repository inside. `tools/ci-image-inputs` lists the files its tag is computed from.
