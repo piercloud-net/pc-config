@@ -15,10 +15,10 @@
  * environment prefix, a unit name. A laptop with no piercloud has no such names to
  * write, so by the owner's test ("would it still make sense on a laptop with no
  * piercloud? if yes it belongs in the other repository") this is piercloud
- * configuration, and it ships from here.
+ * configuration, and its source is here.
  *
- * WHY `.pi/steering` MUST NOT GET AN `index.ts`. The sync copies this file into the person's
- * `~/.pc` with the rest of the repository, where pi loads nothing without an `index.ts`. pi loads
+ * WHY `.pi/steering` MUST NOT GET AN `index.ts`. No piercloud gets this folder (`.gitattributes`
+ * names what one gets), and pi loads nothing from it without an `index.ts`. pi loads
  * `<cwd>/.pi/steering/` as a PROJECT layer, and it gives the project layer precedence
  * over the root layer on a name collision: a checkout at `~/.pc` would therefore load
  * this file from a folder the person's own agent can EDIT, and an edited copy could
