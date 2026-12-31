@@ -15,7 +15,7 @@
  * environment prefix, a unit name. A laptop with no piercloud has no such names to
  * write, so by the owner's test ("would it still make sense on a laptop with no
  * piercloud? if yes it belongs in the other repository") this is piercloud
- * configuration, and it ships from here.
+ * configuration, and its source is here.
  *
  * WHY `.pi/steering` MUST NOT GET AN `index.ts`. No piercloud gets this folder (`.gitattributes`
  * names what one gets), and pi loads nothing from it without an `index.ts`. pi loads
