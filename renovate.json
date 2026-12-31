@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "No pin today: this repository is prose and a skill (.pi/skills/pc-overview), and every piercloud gets it with a signed release of main. The file exists anyway, for two reasons: Renovate skips a repository that has no config at all (requireConfig), so without this file nothing here would ever be scanned; and the first dependency anyone adds (a pinned tool, an action in a workflow) then lands inside the policy below instead of inventing a second, easier one.",
+  "description": "One pin today, the gate's image in tools/ci.Dockerfile, which no piercloud gets: this repository is prose and a skill (.pi/skills/pc-overview), and every piercloud gets those with a signed release of main. The file exists for two reasons: Renovate skips a repository that has no config at all (requireConfig), so without this file nothing here would ever be scanned; and the first dependency anyone adds (a pinned tool, an action in a workflow) then lands inside the policy below instead of inventing a second, easier one.",
   "packageRules": [
     {
       "description": "GitHub Actions get a 7-day soak and never automerge: an action executes with the workflow's permissions from the moment its branch exists, so it is the slowest class to adopt (the fleet's own rule, presets/fleet.json in cad0p/pc-renovate).",
